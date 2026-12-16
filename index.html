@@ -361,9 +361,16 @@ needs.forEach((n,k)=>{const b=document.createElement('button');b.className='nd';
 function draw(){const idx=[...sel].sort(),out=$('#out'),tools=new Set(idx.flatMap(k=>needs[k].t));
  $('#sum').textContent=idx.length?`${idx.length} ${idx.length>1?'Needs':'Need'}, ${tools.size} Tools I’d Bring ✨`:'';
  out.innerHTML=idx.length?idx.map(k=>{const n=needs[k];return `<article class="ans"><h3>${n.n}</h3><p>${n.d}</p><p><b>Proof:</b> ${n.p}</p><p class="tl">${n.t.map(x=>`<span>${x}</span>`).join('')}</p></article>`}).join(''):'<p class="empty">Pick one or more needs above and this fills in with how I would help.</p>';
- const body=`Hi Vijaylakshmi,\n\nI'd like help with:\n${idx.map(k=>'- '+needs[k].n).join('\n')||'- (not sure yet)'}\n\nAbout my brand:\n\nTimeline:\n`;
- $('#send').href='mailto:tengliiworks@gmail.com?subject='+encodeURIComponent('A brief for you')+'&body='+encodeURIComponent(body)}
+ //const body=`Hi Vijaylakshmi,\n\nI'd like help with:\n${idx.map(k=>'- '+needs[k].n).join('\n')||'- (not sure yet)'}\n\nAbout my brand:\n\nTimeline:\n`;
+// $('#send').href='mailto:tengliiworks@gmail.com?subject='+encodeURIComponent('A brief for you')+'&body='+encodeURIComponent(body)}
+//draw();
+                
+const body = `Hi Vijaylakshmi, I'm interested in working with you! Here's a little about what I need: Services I'm interested in:
+${idx.map(k => '- ' + needs[k].n).join('\n') || '- Please recommend what would work best for my brand.'} My brand / business: [Brand name and what you do] What I need help with:
+[Briefly describe your project or idea] My expected timeline: [When would you like to get started?] Anything else you'd like to share:
+[Optional] Looking forward to hearing from you! Best, [Your name]`; $('#send').href = 'mailto:tengliiworks@gmail.com?subject=' + encodeURIComponent("Let's Work Together – Project Enquiry") +  '&body=' + encodeURIComponent(body);
 draw();
+
 
 /* tools: brand logo wall */
 const rots=[-3,2,-1.5,3,-2.5,1.5,-3.5,2.5];
